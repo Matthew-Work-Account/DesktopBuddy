@@ -1,0 +1,19 @@
+{
+  "name": "desktop-buddy",
+  "version": "1.0.0",
+  "description": "A desktop pet overlay with weekday feeding streak tracking",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "postinstall": "electron-rebuild"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.8.0",
+    "uiohook-napi": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^41.0.3",
+    "@electron/rebuild": "^4.0.3"
+  }
+}

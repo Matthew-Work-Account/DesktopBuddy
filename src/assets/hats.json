@@ -1,0 +1,47 @@
+[
+  {
+    "id": "none",
+    "name": "No Hat",
+    "cost": 0,
+    "description": "Au naturel.",
+    "sprite": null,
+    "offsetX": 0,
+    "offsetY": 0
+  },
+  {
+    "id": "party-hat",
+    "name": "Party Hat",
+    "cost": 50,
+    "description": "Let's celebrate!",
+    "sprite": "hat-party.png",
+    "offsetX": 0,
+    "offsetY": -8
+  },
+  {
+    "id": "crown",
+    "name": "Crown",
+    "cost": 200,
+    "description": "Royalty vibes.",
+    "sprite": "hat-crown.png",
+    "offsetX": 0,
+    "offsetY": -6
+  },
+  {
+    "id": "halo",
+    "name": "Halo",
+    "cost": 400,
+    "description": "Angelic.",
+    "sprite": "hat-halo.png",
+    "offsetX": 0,
+    "offsetY": -10
+  },
+  {
+    "id": "top-hat",
+    "name": "Top Hat",
+    "cost": 150,
+    "description": "Distinguished.",
+    "sprite": "hat-tophat.png",
+    "offsetX": 0,
+    "offsetY": -8
+  }
+]

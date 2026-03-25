@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+build/
+
+# Electron build artifacts
+*.exe
+*.dmg
+*.AppImage
+*.snap
+*.deb
+
+# Native addon build artifacts
+*.node
+build/Release/
+build/Debug/
+
+# App user data (SQLite DB lives here at runtime, not in the repo)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude internal
+CLAUDE.md
+plan.md
+.claudebox.json

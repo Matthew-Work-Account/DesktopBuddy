@@ -1,0 +1,119 @@
+<!-- shop.html - Shop window UI. Tabs for Pets and Hats. -->
+<!-- Calls window.desktopBuddy.getShopItems() on load; rerenders on buy/equip. -->
+<!-- Rendered in a separate BrowserWindow via shop-preload.js. (ref: DL-003) -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DesktopBuddy Shop</title>
+    <link rel="stylesheet" href="shop.css" />
+  </head>
+  <body>
+    <div id="shop-header">
+      <h1>SHOP</h1>
+      <div id="balance-display">&#9733; <span id="balance">0</span> pts</div>
+    </div>
+
+    <div id="tabs">
+      <button class="tab-btn active" data-tab="pets">Pets</button>
+      <button class="tab-btn" data-tab="hats">Hats</button>
+    </div>
+
+    <div id="tab-pets" class="tab-panel">
+      <div id="pets-grid" class="item-grid"></div>
+    </div>
+    <div id="tab-hats" class="tab-panel hidden">
+      <div id="hats-grid" class="item-grid"></div>
+    </div>
+
+    <script>
+      async function loadShop() {
+        const data = await window.desktopBuddy.getShopItems();
+        document.getElementById("balance").textContent = data.balance;
+
+        renderItems("pets-grid", data.pets, "pet");
+        renderItems("hats-grid", data.hats, "hat");
+      }
+
+      function getSpriteUrl(item, type) {
+        if (type === "pet") {
+          return item.idleSprite || null;
+        }
+        return item.spriteUrl || null;
+      }
+
+      function renderItems(gridId, items, type) {
+        const grid = document.getElementById(gridId);
+        grid.innerHTML = "";
+        for (const item of items) {
+          const card = document.createElement("div");
+          card.className = "item-card";
+
+          const img = document.createElement("img");
+          img.className = "item-sprite";
+          const spriteUrl = getSpriteUrl(item, type);
+          if (spriteUrl) {
+            img.src = spriteUrl;
+          } else {
+            img.src = "";
+            img.style.visibility = "hidden";
+          }
+
+          const name = document.createElement("div");
+          name.className = "item-name";
+          name.textContent = item.name;
+
+          const cost = document.createElement("div");
+          cost.className = "item-cost";
+          cost.textContent = item.cost === 0 ? "FREE" : `${item.cost} pts`;
+
+          const btn = document.createElement("button");
+          btn.className = "item-btn";
+          if (item.equipped) {
+            btn.textContent = "EQUIPPED";
+            btn.disabled = true;
+          } else if (item.owned) {
+            btn.textContent = "EQUIP";
+            btn.onclick = () => equip(type, item.id);
+          } else if (item.affordable) {
+            btn.textContent = "BUY";
+            btn.onclick = () => buy(type, item.id);
+          } else {
+            btn.textContent = "LOCKED";
+            btn.disabled = true;
+            btn.className += " locked";
+          }
+
+          card.appendChild(img);
+          card.appendChild(name);
+          card.appendChild(cost);
+          card.appendChild(btn);
+          grid.appendChild(card);
+        }
+      }
+
+      async function buy(type, id) {
+        const result = await window.desktopBuddy.buyItem(type, id);
+        if (result.success) loadShop();
+        else alert("Not enough points!");
+      }
+
+      async function equip(type, id) {
+        if (type === "pet") await window.desktopBuddy.equipPet(id);
+        else await window.desktopBuddy.equipHat(id);
+        loadShop();
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+          btn.classList.add("active");
+          document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
+        });
+      });
+
+      document.addEventListener("DOMContentLoaded", loadShop);
+    </script>
+  </body>
+</html>

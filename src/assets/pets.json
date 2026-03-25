@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cat",
+    "name": "Cat",
+    "cost": 0,
+    "description": "Your loyal pixel cat companion.",
+    "frames": {
+      "idle": "cat-idle.png",
+      "eating": "cat-eating.png",
+      "fed": "cat-fed.png",
+      "hungry": "cat-hungry.png"
+    }
+  },
+  {
+    "id": "dog",
+    "name": "Dog",
+    "cost": 100,
+    "description": "A friendly pixel pup.",
+    "frames": {
+      "idle": "dog-idle.png",
+      "eating": "dog-eating.png",
+      "fed": "dog-fed.png",
+      "hungry": "dog-hungry.png"
+    }
+  },
+  {
+    "id": "raptor",
+    "name": "Raptor",
+    "cost": 500,
+    "description": "Clever girl.",
+    "frames": {
+      "idle": "raptor-idle.png",
+      "eating": "raptor-eating.png",
+      "fed": "raptor-fed.png",
+      "hungry": "raptor-hungry.png"
+    }
+  },
+  {
+    "id": "angel",
+    "name": "Angel",
+    "cost": 1000,
+    "description": "Biblically accurate and slightly terrifying.",
+    "frames": {
+      "idle": "angel-idle.png",
+      "eating": "angel-eating.png",
+      "fed": "angel-fed.png",
+      "hungry": "angel-hungry.png"
+    }
+  }
+]
