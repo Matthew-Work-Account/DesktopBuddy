@@ -1,19 +1,49 @@
 {
   "name": "desktop-buddy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A desktop pet overlay with weekday feeding streak tracking",
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
     "dev": "electron . --dev",
-    "postinstall": "electron-rebuild"
+    "postinstall": "electron-rebuild",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.desktopbuddy.app",
+    "productName": "DesktopBuddy",
+    "publish": {
+      "provider": "github"
+    },
+    "files": [
+      "src/**/*",
+      "!src/assets/generate_sprites.py"
+    ],
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/**",
+      "**/node_modules/uiohook-napi/**"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
   },
   "dependencies": {
     "better-sqlite3": "^12.8.0",
+    "electron-updater": "^6.8.3",
     "uiohook-napi": "^1.5.4"
   },
   "devDependencies": {
+    "@electron/rebuild": "^4.0.3",
     "electron": "^41.0.3",
-    "@electron/rebuild": "^4.0.3"
+    "electron-builder": "^26.8.1"
   }
 }

@@ -26,6 +26,7 @@ const { start: startKeystrokes, stop: stopKeystrokes, setKeystrokeCallback } = r
 const { createShopWindow } = require("./shop");
 const { createTray } = require("./tray");
 const { getPetRegistry, getHatRegistry } = require("./pets");
+const { initUpdater, isUpdateAvailable, downloadAndInstall } = require("./updater");
 
 let mainWindow;
 
@@ -33,6 +34,7 @@ app.whenReady().then(() => {
   mainWindow = createPetWindow();
   mainWindow.loadFile(path.join(__dirname, "index.html"));
   createTray(mainWindow);
+  initUpdater();
   startKeystrokes();
 
   // Debounced typing notification: fire at most once per 400 ms so the
@@ -179,7 +181,17 @@ ipcMain.handle("pet:setActiveHat", (event, hatId) => {
 
 ipcMain.handle("pet:showContextMenu", () => {
   const visible = mainWindow && mainWindow.isVisible();
-  const menu = Menu.buildFromTemplate([
+  const template = [];
+
+  if (isUpdateAvailable()) {
+    template.push({
+      label: "Update Available — Install Now",
+      click: () => downloadAndInstall(),
+    });
+    template.push({ type: "separator" });
+  }
+
+  template.push(
     {
       label: "Open Shop",
       click: () => createShopWindow(),
@@ -195,7 +207,9 @@ ipcMain.handle("pet:showContextMenu", () => {
     },
     { type: "separator" },
     { label: "Quit", click: () => app.quit() },
-  ]);
+  );
+
+  const menu = Menu.buildFromTemplate(template);
   menu.popup({ window: mainWindow });
 });
 

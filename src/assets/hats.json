@@ -43,5 +43,14 @@
     "sprite": "hat-tophat.png",
     "offsetX": 0,
     "offsetY": -8
+  },
+  {
+    "id": "cowboy-hat",
+    "name": "Cowboy Hat",
+    "cost": 100,
+    "description": "Yeehaw!",
+    "sprite": "hat-cowboy.png",
+    "offsetX": 0,
+    "offsetY": -8
   }
 ]

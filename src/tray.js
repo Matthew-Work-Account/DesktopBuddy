@@ -7,6 +7,7 @@ const { Tray, Menu, app, dialog } = require("electron");
 const path = require("path");
 const fs = require("fs");
 const { closeDb, resetProgress } = require("./database");
+const { isUpdateAvailable, downloadAndInstall, onUpdateAvailable } = require("./updater");
 
 let tray = null;
 
@@ -38,8 +39,17 @@ function createTray(mainWindow) {
 
   function buildMenu() {
     const visible = mainWindow.isVisible();
-    return Menu.buildFromTemplate([
-      {
+    const template = [];
+
+    if (isUpdateAvailable()) {
+      template.push({
+        label: "Update Available — Install Now",
+        click: () => downloadAndInstall(),
+      });
+      template.push({ type: "separator" });
+    }
+
+    template.push({
         label: visible ? "Hide Pet" : "Show Pet",
         click: () => {
           if (mainWindow.isVisible()) mainWindow.hide();
@@ -80,10 +90,13 @@ function createTray(mainWindow) {
       },
       { type: "separator" },
       { label: "Quit", click: () => app.quit() },
-    ]);
+    );
+
+    return Menu.buildFromTemplate(template);
   }
 
   tray.setContextMenu(buildMenu());
+  onUpdateAvailable(() => tray.setContextMenu(buildMenu()));
   return tray;
 }
 

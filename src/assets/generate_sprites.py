@@ -621,6 +621,51 @@ def draw_hat_tophat():
         set_px(px, 11, y, (50,50,50,255))
     return make_png(px, S)
 
+def draw_hat_cowboy():
+    """Brown cowboy hat with wide brim and dented crown."""
+    px = blank()
+    brown = (139, 90, 43, 255)
+    dark  = (100, 65, 30, 255)
+    light = (180, 130, 70, 255)
+    band  = (200, 170, 80, 255)
+    # wide brim
+    for x in range(4, 29):
+        for y in range(15, 18):
+            set_px(px, x, y, brown)
+    # brim edge highlight
+    for x in range(4, 29):
+        set_px(px, x, 15, light)
+    # brim underside shadow
+    for x in range(5, 28):
+        set_px(px, x, 17, dark)
+    # curved brim ends (upturn)
+    for y in [13, 14]:
+        for x in [4, 5, 27, 28]:
+            set_px(px, x, y, brown)
+    set_px(px, 4, 13, light)
+    set_px(px, 28, 13, light)
+    # crown body
+    for y in range(7, 15):
+        for x in range(9, 24):
+            set_px(px, x, y, brown)
+    # crown dent (darker indent at top center)
+    for x in range(13, 20):
+        set_px(px, x, 7, dark)
+        set_px(px, x, 8, dark)
+    # raised sides of crown
+    for y in range(5, 7):
+        for x in range(9, 13):
+            set_px(px, x, y, brown)
+        for x in range(20, 24):
+            set_px(px, x, y, brown)
+    # crown highlight on left
+    for y in range(8, 14):
+        set_px(px, 10, y, light)
+    # hat band
+    for x in range(9, 24):
+        set_px(px, x, 14, band)
+    return make_png(px, S)
+
 # ---------------------------------------------------------------------------
 # Tray icon
 # ---------------------------------------------------------------------------
@@ -686,6 +731,7 @@ def main():
         "hat-crown":  draw_hat_crown,
         "hat-halo":   draw_hat_halo,
         "hat-tophat": draw_hat_tophat,
+        "hat-cowboy": draw_hat_cowboy,
     }
     for fname_base, draw_fn in hats.items():
         data = draw_fn()
